@@ -23,3 +23,15 @@ Part of the **PICXY Suite** (`System`) — a 100% native minimalist Android file
 | Primary White | `#F4F4F0` |
 | Secondary White | `#EDEDE8` |
 | Soft White | `#E3E3DC` |
+
+## 🏗 Architecture
+Compose file browser over SAF + scoped storage; security-critical path handling isolated in `FileSecurity` (unit-tested).
+
+## 🔐 Permissions
+- `None (no sensitive permissions)`
+
+All permissions are requested at runtime with an explanation; nothing is uploaded — every operation is local to the device.
+
+## ✅ Testing
+- `./gradlew testDebugUnitTest` — path traversal & file security rules — pure JVM, no device needed.
+- CI on every push: debug + release assemble, `bundleRelease`, non-blocking osv-scanner dependency report, and SHA-256 checksums published with the GitHub release.
