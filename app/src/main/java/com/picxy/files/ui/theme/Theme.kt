@@ -6,13 +6,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 object PicxyColors {
-    val PureBlack = Color(0xFF000000)
-    val SurfaceDark = Color(0xFF0B0B0B)
-    val SurfaceElevated = Color(0xFF141414)
-    val Hairline = Color(0xFF222222)
-    val SubtleBorder = Color(0xFF2E2E2E)
-    val PureWhite = Color(0xFFFFFFFF)
-    val OffWhite = Color(0xFFE5E5E5)
+    val PureBlack = Color(0xFF080808)
+    val SurfaceDark = Color(0xFF151515)
+    val SurfaceElevated = Color(0xFF1B1B1B)
+    val Hairline = Color(0xFF202020)
+    val SubtleBorder = Color(0xFF202020)
+    val PureWhite = Color(0xFFF4F4F0)
+    val OffWhite = Color(0xFFEDEDE8)
+    val SoftWhite = Color(0xFFE3E3DC)
     val TextSecondary = Color(0xFF8C8C8C)
     val TextMuted = Color(0xFF555555)
 }
