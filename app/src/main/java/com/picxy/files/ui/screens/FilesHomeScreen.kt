@@ -59,6 +59,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.picxy.files.R
 import com.picxy.files.data.FileSortOption
 import com.picxy.files.data.FilesSettings
@@ -941,55 +947,14 @@ private fun BrowseContent(
         list.reversed().ifEmpty { listOf(rootStorage) }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        // Search + Action Toolbar
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(PicxyColors.SurfaceDark)
-                    .border(1.dp, PicxyColors.Hairline, RoundedCornerShape(14.dp))
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TablerIcon(R.drawable.ic_tabler_search, tint = PicxyColors.TextMuted, size = 16.dp)
-                Spacer(modifier = Modifier.width(8.dp))
-                BasicTextField(
-                    value = searchQuery,
-                    onValueChange = onSearchChange,
-                    singleLine = true,
-                    textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 13.sp, color = PicxyColors.PureWhite),
-                    cursorBrush = SolidColor(PicxyColors.PureWhite),
-                    decorationBox = { inner ->
-                        if (searchQuery.isEmpty()) Text("Search in folder...", style = MaterialTheme.typography.bodyMedium, color = PicxyColors.TextMuted)
-                        inner()
-                    },
-                    modifier = Modifier.weight(1f)
-                )
-                if (searchQuery.isNotEmpty()) {
-                    TablerIcon(R.drawable.ic_tabler_x, tint = PicxyColors.TextSecondary, size = 14.dp, modifier = Modifier.clickable { onSearchChange("") })
-                }
-            }
-
-            FilesIconButton(onClick = onCycleSort, size = 38.dp) { tint ->
-                TablerIcon(R.drawable.ic_tabler_arrows_sort, tint = tint, size = 16.dp)
-            }
-            if (activeCategory == null) {
-                FilesIconButton(onClick = onNewFolder, size = 38.dp) { tint ->
-                    TablerIcon(R.drawable.ic_tabler_folder_plus, tint = tint, size = 16.dp)
-                }
-                FilesIconButton(onClick = onNewFile, size = 38.dp) { tint ->
-                    TablerIcon(R.drawable.ic_tabler_file_plus, tint = tint, size = 16.dp)
-                }
-            }
+    Box(modifier = Modifier.fillMaxSize()) {
+        val glassBackdrop = rememberLayerBackdrop {
+            drawRect(PicxyColors.PureBlack)
+            drawContent()
         }
+    Column(modifier = Modifier.fillMaxSize().layerBackdrop(glassBackdrop)) {
+        // Search + Action Toolbar slot (rendered as Liquid Glass overlay below)
+        Spacer(modifier = Modifier.fillMaxWidth().height(38.dp))
 
         // Breadcrumbs Strip
         if (activeCategory == null) {
@@ -1119,6 +1084,66 @@ private fun BrowseContent(
                 }
             }
         }
+    }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.TopCenter)
+                .drawBackdrop(
+                    backdrop = glassBackdrop,
+                    shape = { RoundedCornerShape(20.dp) },
+                    effects = {
+                        vibrancy()
+                        blur(6f.dp.toPx())
+                        lens(12f.dp.toPx(), 24f.dp.toPx())
+                    },
+                    onDrawSurface = { drawRect(PicxyColors.PureBlack.copy(alpha = 0.5f)) }
+                )
+                .padding(horizontal = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(PicxyColors.SurfaceDark)
+                    .border(1.dp, PicxyColors.Hairline, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TablerIcon(R.drawable.ic_tabler_search, tint = PicxyColors.TextMuted, size = 16.dp)
+                Spacer(modifier = Modifier.width(8.dp))
+                BasicTextField(
+                    value = searchQuery,
+                    onValueChange = onSearchChange,
+                    singleLine = true,
+                    textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 13.sp, color = PicxyColors.PureWhite),
+                    cursorBrush = SolidColor(PicxyColors.PureWhite),
+                    decorationBox = { inner ->
+                        if (searchQuery.isEmpty()) Text("Search in folder...", style = MaterialTheme.typography.bodyMedium, color = PicxyColors.TextMuted)
+                        inner()
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                if (searchQuery.isNotEmpty()) {
+                    TablerIcon(R.drawable.ic_tabler_x, tint = PicxyColors.TextSecondary, size = 14.dp, modifier = Modifier.clickable { onSearchChange("") })
+                }
+            }
+
+            FilesIconButton(onClick = onCycleSort, size = 38.dp) { tint ->
+                TablerIcon(R.drawable.ic_tabler_arrows_sort, tint = tint, size = 16.dp)
+            }
+            if (activeCategory == null) {
+                FilesIconButton(onClick = onNewFolder, size = 38.dp) { tint ->
+                    TablerIcon(R.drawable.ic_tabler_folder_plus, tint = tint, size = 16.dp)
+                }
+                FilesIconButton(onClick = onNewFile, size = 38.dp) { tint ->
+                    TablerIcon(R.drawable.ic_tabler_file_plus, tint = tint, size = 16.dp)
+                }
+            }
+        }
+
     }
 }
 
