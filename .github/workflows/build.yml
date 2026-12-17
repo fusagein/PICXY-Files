@@ -85,22 +85,23 @@ jobs:
       - name: Prepare Release Artifacts
         run: |
           mkdir -p release-apks
-          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Files-v1.0.0-release.apk
-          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Files-v1.0.0-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Files-v1.1.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Files-v1.1.0-debug.apk
 
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PICXY-Files-v1.0.0-APKs
+          name: PICXY-Files-v1.1.0-APKs
           path: release-apks/*.apk
 
-      - name: Publish GitHub Release v1.0.0
+      - name: Publish GitHub Release v1.1.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: "PICXY Files v1.0.0 — Minimalist Native Android File Manager (PICXY Suite)"
+          tag_name: v1.1.0
+          name: "PICXY Files v1.1.0 — Minimalist Native Android File Manager (PICXY Suite)"
           body: |
-            ## PICXY Files v1.0.0 (PICXY Suite · System)
+            ## PICXY Files v1.1.0 (PICXY Suite · System)
+            - **Liquid Glass Retheme (PICXY Suite)**: New Liquid Glass design language ([Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)) + new PICXY color palette (`#080808` → `#F4F4F0`).
             - 100% Native Android (Kotlin + Jetpack Compose)
             - Pure OLED Black & White Minimalist UI + Bundled Inter Typography + 100% Tabler Icons
             - Full Storage Access (`MANAGE_EXTERNAL_STORAGE`), Live `StatFs` Storage Gauge & 6 Smart Categories
@@ -109,9 +110,9 @@ jobs:
             - Built-In **Zoomable Image Viewer**, **Text/Code Viewer & Editor**, and **SHA-256 Checksum Inspector**
             - Open & Share via `FileProvider` + Complete Settings Control Center
 
-            **Install:** Download `PICXY-Files-v1.0.0-release.apk` (signed & R8 minified).
+            **Install:** Download `PICXY-Files-v1.1.0-release.apk` (signed & R8 minified).
           files: |
-            release-apks/PICXY-Files-v1.0.0-release.apk
-            release-apks/PICXY-Files-v1.0.0-debug.apk
+            release-apks/PICXY-Files-v1.1.0-release.apk
+            release-apks/PICXY-Files-v1.1.0-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
