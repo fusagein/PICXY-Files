@@ -9,6 +9,7 @@ object PicxyColors {
     val PureBlack = Color(0xFF080808)
     val SurfaceDark = Color(0xFF151515)
     val SurfaceElevated = Color(0xFF1B1B1B)
+    val SurfacePressed = Color(0xFF202020)
     val Hairline = Color(0xFF202020)
     val SubtleBorder = Color(0xFF202020)
     val PureWhite = Color(0xFFF4F4F0)
